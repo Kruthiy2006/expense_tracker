@@ -1,0 +1,46 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@layer base {
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+  }
+
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+
+  dialog::backdrop {
+    background: rgb(15 23 42 / 42%);
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  .control {
+    @apply min-h-11 w-full rounded-control border border-slate-300 bg-surface px-3 text-sm text-ink disabled:opacity-60;
+  }
+
+  .progress-track {
+    @apply block h-2 w-full overflow-hidden rounded-full bg-slate-100;
+    appearance: none;
+  }
+
+  .progress-track::-webkit-progress-bar {
+    background: var(--color-slate-100);
+  }
+
+  .progress-track::-webkit-progress-value {
+    background: var(--color-brand);
+    border-radius: 999px;
+  }
+
+  .progress-track::-moz-progress-bar {
+    background: var(--color-brand);
+    border-radius: 999px;
+  }
+}
